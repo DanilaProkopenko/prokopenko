@@ -97,17 +97,17 @@
     --font-size-3: clamp(1.62rem, 1.4617rem + 0.7916vw, 2.0752rem);
     --font-size-4: clamp(1.944rem, 1.7179rem + 1.1304vw, 2.594rem);
     --font-size-5: clamp(2.3328rem, 2.0164rem + 1.5821vw, 3.2425rem);
-    --pd_margin-top_05: .5rem;
-    --pd_margin-top_1: 1rem;
-    --pd_margin-top_2: 2rem;
-    --pd_margin-top_3: 3rem;
-    --pd_margin-top_4: 4rem;
-    --pd_margin-top_5: 5rem;
-    --pd_margin-top_6: 6rem;
-    --pd_margin-top_7: 7rem;
-    --pd_margin-top_8: 8rem;
-    --pd_margin-bottom_1: 1rem;
-    --pd_margin-bottom_2: 2rem;
+    --pd_margin-top_05: calc(var(--font-size-0) * .5);
+    --pd_margin-top_1: calc(var(--font-size-0) * 1);
+    --pd_margin-top_2: calc(var(--font-size-0) * 2);
+    --pd_margin-top_3: calc(var(--font-size-0) * 3);
+    --pd_margin-top_4: calc(var(--font-size-0) * 4);
+    --pd_margin-top_5: calc(var(--font-size-0) * 5);
+    --pd_margin-top_6: calc(var(--font-size-0) * 6);
+    --pd_margin-top_7: calc(var(--font-size-0) * 7);
+    --pd_margin-top_8: calc(var(--font-size-0) * 8);
+    --pd_margin-bottom_1: calc(var(--font-size-0) * 1);
+    --pd_margin-bottom_2: calc(var(--font-size-0) * 2);
     --lh-0: 1.24;
     --lh-0: 136%;
 
@@ -494,12 +494,16 @@ h6,
 .has-h-5-font-size,
 .h2 {
     margin-top: 0;
-    margin-bottom: 0;
+    margin-bottom: var(--pd_margin-bottom_1);
 
     font-weight: 500;
     font-size: var(--font-size-0);
     text-transform: uppercase;
     line-height: var(--lh-0);
+
+    &:not(:first-child) {
+        margin-top: var(--pd_margin-top_2);
+    }
 
     a {
         font-size: var(--font-size-0);
@@ -513,86 +517,50 @@ h6,
 
 
 h1,
-.has-h-1-font-size,
-.has-h-2-font-size,
-.has-h-3-font-size,
-.has-h-4-font-size,
+.has-h-1-font-size {
+    --large-margin: calc(var(--pd_margin-top_8) * 2.25);
+    --medium-margin: calc(var(--pd_margin-top_6) * 2);
+    --small-margin: calc(var(--pd_margin-top_4) * 1.75);
+}
+
+h2,
+.has-h-2-font-size {
+    --large-margin: calc(var(--pd_margin-top_7) * 2);
+    --medium-margin: calc(var(--pd_margin-top_5) * 1.75);
+    --small-margin: calc(var(--pd_margin-top_3) * 1.75);
+}
+
+h3,
+.has-h-3-font-size {
+    --large-margin: calc(var(--pd_margin-top_6) * 1.75);
+    --medium-margin: calc(var(--pd_margin-top_4) * 1.5);
+    --small-margin: calc(var(--pd_margin-top_3) * 1.5);
+}
+
+h4,
+.has-h-4-font-size {
+    --large-margin: calc(var(--pd_margin-top_5) * 1.5);
+    --medium-margin: calc(var(--pd_margin-top_3) * 1.5);
+    --small-margin: calc(var(--pd_margin-top_2) * 1.5);
+}
+
+h5,
 .has-h-5-font-size {
-    --large-margin: 16rem;
-    /* Большой отступ */
-    --medium-margin: calc(16rem * 0.75);
-    --medium-margin: 9rem;
-    /* Средний отступ (75%) */
-    --small-margin: calc(16rem * 0.5);
-    --small-margin: calc(var(--font-size-0) * 9);
-    --small-margin: 5rem;
-    /* Малый отступ (50%) */
-}
-
-h2 {
-    --large-margin: 16rem;
-    /* Большой отступ */
-    --medium-margin: calc(16rem * 0.75);
-    --medium-margin: 9rem;
-
-    /* Средний отступ (75%) */
-    --small-margin: calc(16rem * 0.5);
-    --small-margin: calc(var(--font-size-0) * 9);
-    --small-margin: 5rem;
-    /* Малый отступ (50%) */
-}
-
-h3 {
-    --large-margin: 16rem;
-    /* Большой отступ */
-    --medium-margin: calc(16rem * 0.75);
-    --medium-margin: 9rem;
-
-    /* Средний отступ (75%) */
-    --small-margin: calc(16rem * 0.5);
-    --small-margin: calc(var(--font-size-0) * 7);
-    --small-margin: 5rem;
-    /* Малый отступ (50%) */
-}
-
-h4 {
-    --large-margin: 12rem;
-    /* Большой отступ */
-    --medium-margin: calc(12rem * 0.75);
-    /* Средний отступ (75%) */
-    --small-margin: calc(12rem * 0.5);
-    /* Малый отступ (50%) */
-}
-
-div {
-    --large-margin: 16rem;
-    /* Большой отступ */
-    --medium-margin: calc(16rem * 0.75);
-    --medium-margin: 9rem;
-
-    /* Средний отступ (75%) */
-    --small-margin: calc(16rem * 0.5);
-    --small-margin: calc(var(--font-size-0) * 9);
-    --small-margin: 5rem;
-    /* Малый отступ (50%) */
-}
-
-h5 {
-    --large-margin: 10rem;
-    /* Большой отступ */
-    --medium-margin: calc(10rem * 0.75);
-    /* Средний отступ (75%) */
-    --small-margin: calc(10rem * 0.5);
-    /* Малый отступ (50%) */
+    --large-margin: calc(var(--pd_margin-top_4) * 1.5);
+    --medium-margin: calc(var(--pd_margin-top_2) * 1.25);
+    --small-margin: calc(var(--pd_margin-top_1) * 1.25);
 }
 
 h6 {
-    --large-margin: 8rem;
-    /* Большой отступ */
-    --medium-margin: calc(8rem * 0.75);
-    /* Средний отступ (75%) */
-    --small-margin: calc(8rem * 0.5);
-    /* Малый отступ (50%) */
+    --large-margin: calc(var(--pd_margin-top_3) * 1.25);
+    --medium-margin: calc(var(--pd_margin-top_2) * 1.25);
+    --small-margin: calc(var(--pd_margin-top_1) * 1.25);
+}
+
+div {
+    --large-margin: calc(var(--pd_margin-top_8) * 1.75);
+    --medium-margin: calc(var(--pd_margin-top_5) * 1.5);
+    --small-margin: calc(var(--pd_margin-top_3) * 1.25);
 }
 
 /* Классы для управления отступами */
@@ -647,16 +615,6 @@ div {
     .pd_block {
         &:not(:first-child) {
             margin-top: var(--pd_margin-top_1);
-        }
-    }
-
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-        &:not(:first-child) {
-            // margin-top: 16rem;
         }
     }
 }
