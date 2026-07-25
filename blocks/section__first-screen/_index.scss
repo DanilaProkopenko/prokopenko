@@ -1,5 +1,5 @@
 .section__first-screen {
-    height: calc(94vh - var(--padding));
+    height: calc(90vh - var(--padding));;
     min-height: 550px;
     max-height: 1600px;
     margin: 0;
@@ -8,8 +8,8 @@
     flex-direction: column;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 2rem;
-    // padding-bottom: 6rem;
+    gap: var(--pd_margin-top_1);
+    padding-bottom: 0;
 }
 
 .first-screen-title {
@@ -20,6 +20,7 @@
 
 .first-screen-title__caption {
     margin-top: calc(var(--gap) * .3);
+    margin-top: 0;
 }
 
 .first-screen-caption {
@@ -54,8 +55,8 @@
 @media screen and (max-width: 767px) {
     .section__first-screen {
 
-        height: calc(90vh - 2 * var(--padding));
-        gap: 1rem;
+        // height: calc(90vh - 2 * var(--padding));
+        // gap: 1rem;
     }
 
     .first-screen__image__source {

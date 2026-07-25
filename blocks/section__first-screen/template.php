@@ -91,7 +91,7 @@ $block_id_name = get_field('block_id_name');
             <img src="<?= ($first_screen_image['sizes']['large']); ?>" alt="" class="first-screen__image__source">
         </div>
     <?php endif; ?>
-    <div class="first-screen-caption">
-        <?= $first_screen_caption ?>
-    </div>
+    <!-- <div class="first-screen-caption">
+        <?php //echo $first_screen_caption; ?>
+    </div> -->
 </section>
