@@ -174,7 +174,7 @@ body:has(._open) {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 5rem;
+    gap: calc(var(--font-size--1) * 1);
     // width: fit-content;
     // width: calc(100% - 180px - 20.9rem);
     width: 100%;
@@ -206,7 +206,7 @@ body:has(._open) {
 
 // Контакт и поиск — одна визуальная группа, поэтому не используют общий
 // увеличенный gap колонок навигации.
-.header__top__right > .header__column {
+.header__top__right>.header__column {
     gap: .8rem;
 }
 
@@ -542,11 +542,6 @@ body ul.header__burger__links {
         padding: 1.5rem var(--padding);
     }
 
-    .header__navigation-scroll {
-        // width: fit-content;
-        // right: var(--padding);
-    }
-
     .header__top__right {
         // width: fit-content;
 
@@ -575,7 +570,8 @@ body ul.header__burger__links {
 
     .header__top {
         height: 54px;
-        gap: 1rem;
+        // gap: 1rem;
+        padding-right: 0;
         // position: fixed;
         // border-bottom: 0;
     }
@@ -610,7 +606,8 @@ body ul.header__burger__links {
     .header__top__right {
         position: static;
         width: max-content;
-        gap: 1rem;
+        // gap: 1rem;
+        gap: calc(var(--font-size--1) * 1);
     }
 
     .header__navigation-scroll {
@@ -623,37 +620,18 @@ body ul.header__burger__links {
         overflow-y: hidden;
         scrollbar-width: none;
         -ms-overflow-style: none;
+        margin-left: calc(var(--font-size--1) * .2);
+        padding-left: calc(var(--font-size--1) * 1.2);
 
         &::-webkit-scrollbar {
             display: none;
         }
 
-        &.has-hidden-content-left .header__navigation-gradient._left,
-        &.has-hidden-content-right .header__navigation-gradient._right {
-            opacity: 1;
-        }
     }
 
-    .header__navigation-gradient {
-        display: block;
-        position: absolute;
-        z-index: 1;
-        top: 0;
-        bottom: 0;
-        width: calc(var(--padding) * .75);
-        pointer-events: none;
-        opacity: 0;
-        transition: opacity .2s ease;
-    }
-
-    .header__navigation-gradient._left {
-        left: 0;
-        background: linear-gradient(to right, var(--color-primary), transparent);
-    }
-
-    .header__navigation-gradient._right {
-        right: 0;
-        background: linear-gradient(to left, var(--color-primary), transparent);
+    .header__navigation-scroll {
+        -webkit-mask-image: linear-gradient(to right, transparent, black calc(var(--font-size--1) * 1.4), black calc(100% - (var(--font-size--1) * 1.4)), transparent);
+        mask-image: linear-gradient(to right, transparent, black calc(var(--font-size--1) * 1.4), black calc(100% - (var(--font-size--1) * 1.4)), transparent);
     }
 
     .header__navigation {
@@ -682,6 +660,12 @@ body ul.header__burger__links {
     .header__navigation__links {
         padding: 1rem 0;
     }
+
+    .header__top__right::after {
+        content: '';
+        flex: 0 0 var(--padding);
+    }
+
 }
 
 // @keyframes slideInFromTop {

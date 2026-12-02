@@ -9,26 +9,7 @@ class Header {
         this.init();
     }
 
-    init = () => {
-        this.navigationScrollGradients();
-    };
-
-    navigationScrollGradients() {
-        const scrollContainer = this.domElement.querySelector('[data-navigation-scroll]');
-        if (!scrollContainer) return;
-
-        const updateGradients = () => {
-            const hasOverflow = scrollContainer.scrollWidth > scrollContainer.clientWidth;
-            const scrollEnd = scrollContainer.scrollWidth - scrollContainer.clientWidth;
-
-            scrollContainer.classList.toggle('has-hidden-content-left', hasOverflow && scrollContainer.scrollLeft > 1);
-            scrollContainer.classList.toggle('has-hidden-content-right', hasOverflow && scrollContainer.scrollLeft < scrollEnd - 1);
-        };
-
-        scrollContainer.addEventListener('scroll', updateGradients, { passive: true });
-        window.addEventListener('resize', updateGradients);
-        requestAnimationFrame(updateGradients);
-    }
+    init = () => {};
 
     search() {
         const $trigger = jQuery('.search-trigger-icon');

@@ -62,8 +62,6 @@ $header_last_update = get_field('header_last-update', 'options');
                         </div>
                     </div>
                 </div>
-                <span class="header__navigation-gradient _left" aria-hidden="true"></span>
-                <span class="header__navigation-gradient _right" aria-hidden="true"></span>
             </div>
         </div>
     </div>
