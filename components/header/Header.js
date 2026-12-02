@@ -10,7 +10,110 @@ class Header {
     }
 
     init = () => {
+        this.navigationScrollGradients();
     };
+
+    navigationScrollGradients() {
+        const scrollContainer = this.domElement.querySelector('[data-navigation-scroll]');
+        if (!scrollContainer) return;
+
+        const updateGradients = () => {
+            const hasOverflow = scrollContainer.scrollWidth > scrollContainer.clientWidth;
+            const scrollEnd = scrollContainer.scrollWidth - scrollContainer.clientWidth;
+
+            scrollContainer.classList.toggle('has-hidden-content-left', hasOverflow && scrollContainer.scrollLeft > 1);
+            scrollContainer.classList.toggle('has-hidden-content-right', hasOverflow && scrollContainer.scrollLeft < scrollEnd - 1);
+        };
+
+        scrollContainer.addEventListener('scroll', updateGradients, { passive: true });
+        window.addEventListener('resize', updateGradients);
+        requestAnimationFrame(updateGradients);
+    }
+
+    search() {
+        const $trigger = jQuery('.search-trigger-icon');
+        const $modal = jQuery('.search-modal');
+        const searchLabel = 'поиск';
+        const closeLabel = 'закрыть';
+        let animationId = 0;
+
+        if (!$trigger.length || !$modal.length) return;
+
+        const cancelTyping = () => {
+            animationId += 1;
+        };
+
+        const setLabel = (label) => {
+            $trigger.text(label);
+        };
+
+        const typeLabel = (label) => {
+            const currentAnimationId = ++animationId;
+            setLabel(label.charAt(0));
+
+            let index = 1;
+            const typeNextCharacter = () => {
+                if (currentAnimationId !== animationId || index >= label.length) return;
+
+                setLabel(label.slice(0, index + 1));
+                index += 1;
+                window.setTimeout(typeNextCharacter, 55);
+            };
+
+            window.setTimeout(typeNextCharacter, 55);
+        };
+
+        const setMobileCloseWidth = () => {
+            const trigger = $trigger.get(0);
+            if (!trigger) return;
+
+            const measurement = document.createElement('span');
+            measurement.textContent = closeLabel;
+            measurement.style.cssText = 'position:absolute; visibility:hidden; white-space:nowrap;';
+            trigger.appendChild(measurement);
+            trigger.style.setProperty('--search-close-width', `${measurement.getBoundingClientRect().width}px`);
+            measurement.remove();
+        };
+
+        const setSearchState = (isOpen) => {
+            cancelTyping();
+            $modal.toggleClass('_open', isOpen);
+            jQuery('body').toggleClass('_open', isOpen);
+            $trigger.toggleClass('_open', isOpen).attr('aria-expanded', isOpen);
+
+            if (isOpen) {
+                typeLabel(closeLabel);
+            } else {
+                setLabel(searchLabel);
+            }
+        };
+
+        const toggleSearch = (event) => {
+            event.stopPropagation();
+            setSearchState(!$modal.hasClass('_open'));
+        };
+
+        $trigger.on('click', toggleSearch);
+        $trigger.on('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                toggleSearch(event);
+            }
+        });
+
+        jQuery(document).on('click', (event) => {
+            if ($modal.hasClass('_open') && !jQuery(event.target).closest('.search-modal, .search-trigger-icon').length) {
+                setSearchState(false);
+            }
+        });
+
+        jQuery(document).on('keydown', (event) => {
+            if (event.key === 'Escape') setSearchState(false);
+        });
+
+        setMobileCloseWidth();
+        window.addEventListener('resize', setMobileCloseWidth);
+    }
 
     pageNavLinks() {
         const navContainer = document.getElementsByClassName('header__page-nav')[0];

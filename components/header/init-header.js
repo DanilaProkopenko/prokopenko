@@ -6,7 +6,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const headerDomElement = document.querySelector('.header');
   if (headerDomElement) {
     wwzrdsHeader = new Header(headerDomElement);
-    wwzrdsHeader.burger();
+        wwzrdsHeader.search();
+        // wwzrdsHeader.burger();
     // wwzrdsHeader.headerOut();
     // wwzrdsHeader.headerOut('.header__top__right .header__navigation._main');
     // wwzrdsHeader.headerOut('.header__navigation._contact');

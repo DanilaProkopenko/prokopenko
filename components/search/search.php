@@ -8,12 +8,7 @@
 function prokopenko_search_trigger_icon_shortcode()
 {
     ob_start(); ?>
-    <div class="search-trigger search-trigger-icon">
-        <div class="search-icon">
-            <div class="search-icon__circle"></div>
-            <div class="search-icon__handle"></div>
-        </div>
-    </div>
+    <div class="search-trigger search-trigger-icon" role="button" tabindex="0" aria-expanded="false" aria-controls="site-search-modal">поиск</div>
 <?php return ob_get_clean();
 }
 add_shortcode('search_trigger_icon', 'prokopenko_search_trigger_icon_shortcode');
@@ -21,7 +16,7 @@ add_shortcode('search_trigger_icon', 'prokopenko_search_trigger_icon_shortcode')
 function prokopenko_search_modal_shortcode()
 {
     ob_start(); ?>
-    <div class="search-modal">
+    <div class="search-modal" id="site-search-modal">
         <div class="search-input pd_width_50">
             <input type="text" id="search-input" placeholder="Поиск..." inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
         </div>
