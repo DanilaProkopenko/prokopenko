@@ -400,7 +400,12 @@ function custom_post_type_pd_works()
 		),
 		// You can associate this CPT with a taxonomy or custom taxonomy. 
 		//'taxonomies'          => array('nika_products-category'),
-		'taxonomies'          => array('category', 'post_tag'),
+		'taxonomies'          => array(
+			'category',
+			'post_tag',
+			'work_type',
+			'work_client'
+		),
 		/* A hierarchical CPT is like Pages and can have
         * Parent and child items. A non-hierarchical CPT
         * is like Posts.
@@ -448,6 +453,38 @@ function custom_post_type_pd_works()
 
 	// Registering your Custom Post Type
 	register_post_type('pd-works', $args);
+	// Виды работ
+
+	register_taxonomy('work_type', 'pd-works', array(
+		'labels' => array(
+			'name'          => 'Work types',
+			'singular_name' => 'Work type',
+			'add_new_item'  => 'Add new work type',
+			'edit_item'     => 'Edit work type',
+		),
+		'hierarchical'      => true,
+		'show_ui'           => true,
+		'show_in_rest'      => true,
+		'show_admin_column' => true,
+		'public'            => false,
+		'rewrite'           => false,
+	));
+
+	// Для кого
+	register_taxonomy('work_client', 'pd-works', array(
+		'labels' => array(
+			'name'          => 'Clients',
+			'singular_name' => 'Client',
+			'add_new_item'  => 'Add new client',
+			'edit_item'     => 'Edit client',
+		),
+		'hierarchical'      => true,
+		'show_ui'           => true,
+		'show_in_rest'      => true,
+		'show_admin_column' => true,
+		'public'            => false,
+		'rewrite'           => false,
+	));
 }
 
 add_action('init', 'custom_post_type_pd_works', 0);
