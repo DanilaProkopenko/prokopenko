@@ -141,11 +141,37 @@ header {
     overflow-y: auto;
 
     position: relative;
+    z-index: 1;
 }
 
 .header__wrapper {
     transition: all .3s ease;
     transition: transform 0.35s ease, opacity 0.35s ease;
+    isolation: isolate;
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: calc(100% + var(--header-gradient-fade-height));
+        height: calc(100%);
+        pointer-events: none;
+        z-index: 0;
+        background: linear-gradient(
+            to bottom,
+            var(--header-gradient-color, var(--page-color-white)) 0,
+            var(--header-gradient-color, var(--page-color-white)) 0,
+            transparent 100%
+        );
+        // background: linear-gradient(
+        //     to bottom,
+        //     var(--header-gradient-color, var(--page-color-white)) 0,
+        //     var(--header-gradient-color, var(--page-color-white)) calc(100% - var(--header-gradient-fade-height)),
+        //     transparent 100%
+        // );
+    }
 
     &.out {
         transform: translateY(-100%);
