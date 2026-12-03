@@ -614,18 +614,20 @@ function prokopenko_render_work_context_navigation($post_id = 0)
 			$rendered_groups[$group_key] = true;
 
 			ob_start();
-	?>
+			?>
 			<li class="work-context-navigation__row">
-				<span class=""><?php echo esc_html($term->name); ?>: </span>
-				<?php foreach ($work_ids as $work_id) : ?>
-					<?php if ((int) $work_id === (int) $post_id) : ?>
-						<span class="work-context-navigation__current" aria-current="page"><?php echo esc_html(prokopenko_get_work_navigation_label($work_id, $taxonomy)); ?></span>
-					<?php else : ?>
-						<a href="<?php echo esc_url(get_permalink($work_id)); ?>"><?php echo esc_html(prokopenko_get_work_navigation_label($work_id, $taxonomy)); ?></a>
-					<?php endif; ?>
-				<?php endforeach; ?>
+				<span class="work-context-navigation__group"><?php echo esc_html($term->name); ?>:</span>
+				<span class="work-context-navigation__items">
+					<?php foreach ($work_ids as $work_id) : ?>
+						<?php if ((int) $work_id === (int) $post_id) : ?>
+							<span class="work-context-navigation__current" aria-current="page"><?php echo esc_html(prokopenko_get_work_navigation_label($work_id, $taxonomy)); ?></span>
+						<?php else : ?>
+							<a href="<?php echo esc_url(get_permalink($work_id)); ?>"><?php echo esc_html(prokopenko_get_work_navigation_label($work_id, $taxonomy)); ?></a>
+						<?php endif; ?>
+					<?php endforeach; ?>
+				</span>
 			</li>
-	<?php
+			<?php
 			$rows[] = ob_get_clean();
 		}
 	}

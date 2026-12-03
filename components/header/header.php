@@ -64,6 +64,11 @@ $header_last_update = get_field('header_last-update', 'options');
                 </div>
             </div>
         </div>
+        <?php
+        if (is_singular('pd-works')) {
+            prokopenko_render_work_context_navigation(get_queried_object_id());
+        }
+        ?>
     </div>
 </header>
 

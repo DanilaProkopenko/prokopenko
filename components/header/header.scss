@@ -499,6 +499,74 @@ body ul.header__burger__links {
     }
 }
 
+// Повторяет две зоны шапки: логотип слева и начало основного меню справа.
+.work-context-navigation {
+    padding: 0 0 var(--padding) var(--padding);
+
+    * {
+        text-transform: lowercase;
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+        // gap: .25rem;
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+    }
+
+    &__row {
+        display: flex;
+        padding: 0;
+        white-space: nowrap;
+        max-width: 100%;
+        // gap: calc(var(--gap) - 2px);
+    }
+
+    &__group {
+        flex: 0 0 calc(50% + var(--gap) - var(--padding));
+    }
+
+    &__items {
+        display: flex;
+        flex: 1 1 auto;
+        gap: .7rem;
+        min-width: 0;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        padding-left: calc(var(--gap) - 3px);
+        -webkit-mask-image: linear-gradient(to right, transparent, black calc(var(--font-size--1) * 1.4), black calc(100% - var(--font-size--1) * 1.4), transparent);
+        mask-image: linear-gradient(to right, transparent, black calc(var(--font-size--1) * 1.4), black calc(100% - var(--font-size--1) * 1.4), transparent);
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    a,
+    &__current {
+        flex: 0 0 auto;
+    }
+
+    a {
+        color: var(--color-text-grey);
+
+        &:hover {
+            color: var(--color-text-primary);
+        }
+    }
+
+    &__current {
+        color: var(--color-text-primary);
+    }
+}
+
+.header__wrapper:has(.work-context-navigation) .header__top {
+    padding-bottom: 0;
+}
+
 #menu-main {
     gap: calc(var(--font-size--1) * 1);
 
@@ -659,6 +727,34 @@ body ul.header__burger__links {
 
     .header__navigation__links {
         padding: 1rem 0;
+    }
+
+    .work-context-navigation {
+        padding: 0 0 1rem;
+
+        &__row {
+            display: flex;
+            gap: .7rem;
+            overflow-x: auto;
+            overscroll-behavior-x: contain;
+            padding: 0 var(--padding);
+            scrollbar-width: none;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+        }
+
+        &__group,
+        &__items {
+            flex: 0 0 auto;
+        }
+
+        &__items {
+            gap: .7rem;
+            min-width: auto;
+            overflow: visible;
+        }
     }
 
     .header__top__right::after {

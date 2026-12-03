@@ -4,6 +4,17 @@ let wwzrdsHeader;
 
 document.addEventListener('DOMContentLoaded', () => {
   const headerDomElement = document.querySelector('.header');
+  const headerWrapper = document.querySelector('.header__wrapper');
+
+  if (headerWrapper && headerWrapper.querySelector('.work-context-navigation')) {
+    const updateHeaderHeight = () => {
+      document.documentElement.style.setProperty('--work-header-height', `${headerWrapper.offsetHeight}px`);
+    };
+
+    updateHeaderHeight();
+    new ResizeObserver(updateHeaderHeight).observe(headerWrapper);
+  }
+
   if (headerDomElement) {
     wwzrdsHeader = new Header(headerDomElement);
         wwzrdsHeader.search();

@@ -52,9 +52,6 @@ if ($tag_id) {
 
 <?php get_header() ?>
 
-<?php prokopenko_render_work_context_navigation(get_queried_object_id()); ?>
-
-
 <?php
 global $post;
 
