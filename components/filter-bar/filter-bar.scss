@@ -28,6 +28,9 @@
         width: 100%;
         padding: 0 var(--padding);
         margin-bottom: 1rem;
+
+        -webkit-mask-image: linear-gradient(to right, transparent, black calc(var(--font-size--1) * 1.4), black calc(100% - var(--font-size--1) * 1.4), transparent);
+        mask-image: linear-gradient(to right, transparent, black calc(var(--font-size--1) * 1.4), black calc(100% - var(--font-size--1) * 1.4), transparent);
     }
 
     .filter-bar::-webkit-scrollbar {
