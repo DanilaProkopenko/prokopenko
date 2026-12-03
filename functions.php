@@ -490,6 +490,160 @@ function custom_post_type_pd_works()
 add_action('init', 'custom_post_type_pd_works', 0);
 
 /**
+ * Короткие подписи работ в контекстной навигации.
+ *
+ * Поля намеренно хранятся в post meta: для них не нужен отдельный плагин
+ * или зависимость от ACF.
+ */
+function prokopenko_add_work_navigation_meta_box()
+{
+	add_meta_box(
+		'prokopenko-work-navigation-labels',
+		'Контекстная навигация',
+		'prokopenko_render_work_navigation_meta_box',
+		'pd-works',
+		'side',
+		'default'
+	);
+}
+add_action('add_meta_boxes_pd-works', 'prokopenko_add_work_navigation_meta_box');
+
+function prokopenko_render_work_navigation_meta_box($post)
+{
+	wp_nonce_field('prokopenko_save_work_navigation_labels', 'prokopenko_work_navigation_nonce');
+	$type_label = get_post_meta($post->ID, '_prokopenko_work_type_navigation_label', true);
+	$client_label = get_post_meta($post->ID, '_prokopenko_work_client_navigation_label', true);
+?>
+	<p>
+		<input class="widefat" id="prokopenko-work-type-navigation-label" name="prokopenko_work_type_navigation_label" type="text" value="<?php echo esc_attr($type_label); ?>">
+		<label for="prokopenko-work-type-navigation-label">Короткое название по виду работы, что отличает проект от других работ этого вида</label>
+	</p>
+	<p>
+		<input class="widefat" id="prokopenko-work-client-navigation-label" name="prokopenko_work_client_navigation_label" type="text" value="<?php echo esc_attr($client_label); ?>">
+		<label for="prokopenko-work-client-navigation-label">Короткое название по клиенту, что отличает проект от других работ для этого клиента</label>
+	</p>
+	<p>Если поле пустое, в навигации используется заголовок работы.</p>
+	<?php
+}
+
+function prokopenko_save_work_navigation_labels($post_id)
+{
+	if (!isset($_POST['prokopenko_work_navigation_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['prokopenko_work_navigation_nonce'])), 'prokopenko_save_work_navigation_labels')) {
+		return;
+	}
+
+	if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE || wp_is_post_revision($post_id) || !current_user_can('edit_post', $post_id)) {
+		return;
+	}
+
+	$fields = array(
+		'prokopenko_work_type_navigation_label' => '_prokopenko_work_type_navigation_label',
+		'prokopenko_work_client_navigation_label' => '_prokopenko_work_client_navigation_label',
+	);
+
+	foreach ($fields as $request_key => $meta_key) {
+		if (!isset($_POST[$request_key])) {
+			continue;
+		}
+
+		$value = sanitize_text_field(wp_unslash($_POST[$request_key]));
+		if ($value === '') {
+			delete_post_meta($post_id, $meta_key);
+		} else {
+			update_post_meta($post_id, $meta_key, $value);
+		}
+	}
+}
+add_action('save_post_pd-works', 'prokopenko_save_work_navigation_labels');
+
+function prokopenko_get_work_navigation_label($post_id, $taxonomy)
+{
+	$meta_key = $taxonomy === 'work_type'
+		? '_prokopenko_work_type_navigation_label'
+		: '_prokopenko_work_client_navigation_label';
+	$label = get_post_meta($post_id, $meta_key, true);
+
+	return $label !== '' ? $label : get_the_title($post_id);
+}
+
+/**
+ * Выводит общие работы для каждого назначенного вида работы и клиента.
+ */
+function prokopenko_render_work_context_navigation($post_id = 0)
+{
+	$post_id = $post_id ?: get_queried_object_id();
+	if (!$post_id || get_post_type($post_id) !== 'pd-works') {
+		return;
+	}
+
+	$rendered_groups = array();
+	$rows = array();
+
+	foreach (array('work_type', 'work_client') as $taxonomy) {
+		$terms = wp_get_object_terms($post_id, $taxonomy, array('orderby' => 'name', 'order' => 'ASC'));
+		if (is_wp_error($terms) || !$terms) {
+			continue;
+		}
+
+		foreach ($terms as $term) {
+			$work_ids = get_posts(array(
+				'post_type'              => 'pd-works',
+				'post_status'            => 'publish',
+				'posts_per_page'         => -1,
+				'fields'                 => 'ids',
+				'orderby'                => array('menu_order' => 'ASC', 'title' => 'ASC'),
+				'tax_query'              => array(array(
+					'taxonomy'         => $taxonomy,
+					'field'            => 'term_id',
+					'terms'            => $term->term_id,
+					'include_children' => false,
+				)),
+				'no_found_rows'          => true,
+				'ignore_sticky_posts'    => true,
+				'suppress_filters'       => false,
+			));
+
+			if (count($work_ids) < 2) {
+				continue;
+			}
+
+			$group_key = implode(',', $work_ids);
+			if (isset($rendered_groups[$group_key])) {
+				continue;
+			}
+			$rendered_groups[$group_key] = true;
+
+			ob_start();
+	?>
+			<li class="work-context-navigation__row">
+				<span class=""><?php echo esc_html($term->name); ?>: </span>
+				<?php foreach ($work_ids as $work_id) : ?>
+					<?php if ((int) $work_id === (int) $post_id) : ?>
+						<span class="work-context-navigation__current" aria-current="page"><?php echo esc_html(prokopenko_get_work_navigation_label($work_id, $taxonomy)); ?></span>
+					<?php else : ?>
+						<a href="<?php echo esc_url(get_permalink($work_id)); ?>"><?php echo esc_html(prokopenko_get_work_navigation_label($work_id, $taxonomy)); ?></a>
+					<?php endif; ?>
+				<?php endforeach; ?>
+			</li>
+	<?php
+			$rows[] = ob_get_clean();
+		}
+	}
+
+	if (!$rows) {
+		return;
+	}
+	?>
+	<nav class="work-context-navigation" aria-label="Связанные работы">
+		<ul class="work-context-navigation__list list-style-none">
+			<?php echo implode('', $rows); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped 
+			?>
+		</ul>
+	</nav>
+<?php
+}
+
+/**
  * Обновить правила маршрутизации после включения архива pd-works.
  */
 function prokopenko_flush_pd_works_archive_rewrite_rules()

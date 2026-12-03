@@ -1420,6 +1420,47 @@ div .img--large {
 
 }
 
+.work-context-navigation {
+    margin-top: var(--padding);
+    padding: 0 var(--padding);
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+        gap: .25rem;
+        margin: 0;
+        padding: 0;
+    }
+
+    &__row {
+        display: flex;
+        gap: .7rem;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        padding: 0 0 .15rem;
+        white-space: nowrap;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        a {
+            flex: 0 0 auto;
+            color: var(--color-text-grey);
+
+            &:hover {
+                color: var(--color-text-primary);
+            }
+        }
+    }
+
+    &__current {
+        flex: 0 0 auto;
+        color: var(--color-text-primary);
+    }
+}
+
 .fancybox__container {
     position: fixed;
     z-index: 100;
