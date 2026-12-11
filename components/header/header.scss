@@ -680,6 +680,12 @@ body ul.header__burger__links {
 }
 
 @media screen and (max-width: 767px) {
+    // The desktop context navigation is used as the source for the mobile
+    // menu, but must not flash before JavaScript creates that menu.
+    .work-context-navigation {
+        display: none;
+    }
+
     .header {
         border: 0;
         overflow: visible;
