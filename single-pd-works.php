@@ -53,6 +53,7 @@ if ($tag_id) {
 ?>
 
 <?php get_header() ?>
+<?php prokopenko_render_work_context_navigation(get_queried_object_id()); ?>
 
 <div class="single__wrapper single-page--v1 ">
     <div class="single__content single-page--v1__content">

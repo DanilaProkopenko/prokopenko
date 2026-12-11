@@ -8,6 +8,7 @@ header {
     top: 0;
     left: 0;
     width: 100%;
+    height: fit-content;
     // transition: all .3s ease;
 
     color: var(--color-text-primary);
@@ -115,7 +116,7 @@ header {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    padding: 1.5rem var(--padding);
+    padding: 1.5rem var(--padding) 0;
     position: sticky;
     top: 0;
     width: 100%;
@@ -147,29 +148,29 @@ header {
 .header__wrapper {
     transition: all .3s ease;
     transition: transform 0.35s ease, opacity 0.35s ease;
-    isolation: isolate;
+    // isolation: isolate;
 
-    &::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        right: 0;
-        left: 0;
-        height: calc(100% + var(--header-gradient-fade-height));
-        height: calc(100%);
-        pointer-events: none;
-        z-index: 0;
-        background: linear-gradient(to bottom,
-                var(--header-gradient-color, var(--page-color-white)) 0,
-                var(--header-gradient-color, var(--page-color-white)) 0,
-                transparent 100%);
-        // background: linear-gradient(
-        //     to bottom,
-        //     var(--header-gradient-color, var(--page-color-white)) 0,
-        //     var(--header-gradient-color, var(--page-color-white)) calc(100% - var(--header-gradient-fade-height)),
-        //     transparent 100%
-        // );
-    }
+    // &::after {
+    //     content: '';
+    //     position: absolute;
+    //     top: 0;
+    //     right: 0;
+    //     left: 0;
+    //     height: calc(100% + var(--header-gradient-fade-height));
+    //     height: calc(100%);
+    //     pointer-events: none;
+    //     z-index: 0;
+    //     background: linear-gradient(to bottom,
+    //             var(--header-gradient-color, var(--page-color-white)) 0,
+    //             var(--header-gradient-color, var(--page-color-white)) 0,
+    //             transparent 100%);
+    //     // background: linear-gradient(
+    //     //     to bottom,
+    //     //     var(--header-gradient-color, var(--page-color-white)) 0,
+    //     //     var(--header-gradient-color, var(--page-color-white)) calc(100% - var(--header-gradient-fade-height)),
+    //     //     transparent 100%
+    //     // );
+    // }
 
     &.out {
         transform: translateY(-100%);
@@ -546,10 +547,15 @@ body ul.header__burger__links {
         white-space: nowrap;
         max-width: 100%;
         // gap: calc(var(--gap) - 2px);
+        position: relative;
     }
 
     &__group {
-        flex: 0 0 calc(50% + var(--gap) - var(--padding));
+        // flex: 0 0 calc(50% + var(--gap) - var(--padding));
+        flex: 0 0 calc(50%);
+        position: absolute;
+        left: 0;
+        top: 0;
     }
 
     &__items {
@@ -560,7 +566,10 @@ body ul.header__burger__links {
         overflow-x: auto;
         overscroll-behavior-x: contain;
         scrollbar-width: none;
-        padding-left: calc(var(--gap) - 3px);
+        // padding-left: calc(var(--gap) - 3px);
+        padding-left: calc(50% + 2 * var(--gap) - var(--padding) - 3px - 7ch);
+        padding-right: var(--padding);
+        margin-left: 7ch;
         -webkit-mask-image: linear-gradient(to right, transparent, black calc(var(--font-size--1) * 1.4), black calc(100% - var(--font-size--1) * 1.4), transparent);
         mask-image: linear-gradient(to right, transparent, black calc(var(--font-size--1) * 1.4), black calc(100% - var(--font-size--1) * 1.4), transparent);
 
@@ -623,16 +632,16 @@ body ul.header__burger__links {
 @media screen and (max-width: 1220px) {
 
 
-    .header__top {
-        padding: 1.5rem calc(var(--padding));
-    }
+    // .header__top {
+    //     padding: 1.5rem calc(var(--padding)) 0;
+    // }
 
 }
 
 @media screen and (max-width: 1024px) {
-    .header__top {
-        padding: 1.5rem var(--padding);
-    }
+    // .header__top {
+    //     padding: .3rem var(--padding) 0;
+    // }
 
     .header__top__right {
         // width: fit-content;
@@ -663,7 +672,9 @@ body ul.header__burger__links {
     .header__top {
         height: 54px;
         // gap: 1rem;
-        padding-right: 0;
+        // padding-right: 0;
+        padding: .3rem 0 0 var(--padding);
+
         // position: fixed;
         // border-bottom: 0;
     }
@@ -775,7 +786,7 @@ body ul.header__burger__links {
         &__items {
             flex: 0 0 auto;
 
-            a{
+            a {
                 &:last-child {
                     padding-right: var(--padding);
                 }
@@ -787,10 +798,15 @@ body ul.header__burger__links {
             min-width: auto;
             overflow: visible;
             mask-image: none;
+            padding-left: calc(50% + 2 * var(--gap) - var(--padding) - 3px - 7ch);
+            padding-left: 0;
+            margin-left: 0;
+
         }
 
         &__group {
             padding-left: var(--padding);
+            position: relative;
         }
     }
 

@@ -616,7 +616,7 @@ function prokopenko_render_work_context_navigation($post_id = 0)
 			ob_start();
 			?>
 			<li class="work-context-navigation__row">
-				<span class="work-context-navigation__group"><?php echo esc_html($term->name); ?>:</span>
+				<span class="work-context-navigation__group"><?php echo esc_html($term->name); ?></span>
 				<span class="work-context-navigation__items">
 					<?php foreach ($work_ids as $work_id) : ?>
 						<?php if ((int) $work_id === (int) $post_id) : ?>
