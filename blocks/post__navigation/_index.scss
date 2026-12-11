@@ -1,11 +1,29 @@
 .post__navigation-wrapper {
-    position: fixed;
-    top: 7.5rem;
+    position: relative;
     z-index: 80;
-    left: var(--padding);
     // Enlarges the hover target without moving the visible navigation.
-    padding: 16px;
-    margin: -16px;
+    // padding: 16px;
+    // margin: -16px;
+
+    padding-left: var(--padding);
+}
+
+// The navigation remains in the article's left column. Its sticky child is
+// therefore aligned with the beginning of the article rather than the viewport.
+.single-page--v1 .single__content:has(.post__navigation-wrapper) {
+    display: grid;
+    grid-template-columns: 25% 75%;
+
+    .post__navigation-wrapper {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: stretch;
+    }
+
+    >.single-page__content {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
 }
 
 .post__navigation {
@@ -13,7 +31,7 @@
     position: sticky;
     left: auto;
     right: var(--padding);
-    top: 2rem;
+    top: calc(var(--padding) * 2);
     bottom: 0;
     height: -moz-fit-content;
     height: fit-content;
@@ -116,6 +134,7 @@
 }
 
 @media (hover: hover) {
+
     .post__navigation-wrapper:hover .post__navigation,
     .post__navigation:hover {
         ul {
@@ -162,6 +181,10 @@
 
 
 @media screen and (max-width: 767px) {
+    .single-page--v1 .single__content:has(.post__navigation-wrapper) {
+        display: block;
+    }
+
     .post__navigation-wrapper {
         position: relative;
         // top: -.5rem;
