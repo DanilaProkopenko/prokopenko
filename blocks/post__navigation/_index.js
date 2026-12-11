@@ -217,12 +217,9 @@ const initBlockTemplate_v2 = () => {
 
             if (!isOpen || items.length < 3) return;
 
-            const targetY = navContainer.getBoundingClientRect().bottom - 22;
             const crossItems = [items.at(-3), items.at(-1)];
 
             crossItems.forEach((item, index) => {
-                const rect = item.getBoundingClientRect();
-                item.style.setProperty('--mobile-cross-shift', `${targetY - (rect.top + (rect.height / 2))}px`);
                 item.classList.add(index === 0 ? 'mobile-work-menu__cross-a' : 'mobile-work-menu__cross-b');
             });
         };
