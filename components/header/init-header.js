@@ -4,6 +4,27 @@ let wwzrdsHeader;
 
 document.addEventListener('DOMContentLoaded', () => {
   const headerDomElement = document.querySelector('.header');
+  const revealCurrentWorkNavigationItem = () => {
+    if (!window.matchMedia('(min-width: 768px)').matches) return;
+
+    document.querySelectorAll('.work-context-navigation__items').forEach((items) => {
+      const current = items.querySelector('.work-context-navigation__current');
+      if (!current) return;
+
+      const itemsRect = items.getBoundingClientRect();
+      const currentRect = current.getBoundingClientRect();
+      const visibleInset = 16;
+
+      if (currentRect.left < itemsRect.left + visibleInset) {
+        items.scrollLeft -= itemsRect.left + visibleInset - currentRect.left;
+      } else if (currentRect.right > itemsRect.right - visibleInset) {
+        items.scrollLeft += currentRect.right - (itemsRect.right - visibleInset);
+      }
+    });
+  };
+
+  window.requestAnimationFrame(revealCurrentWorkNavigationItem);
+
   // const headerWrapper = document.querySelector('.header__wrapper');
 
   // if (headerWrapper && headerWrapper.querySelector('.work-context-navigation')) {
