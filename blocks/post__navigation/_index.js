@@ -144,6 +144,8 @@ const initBlockTemplate_v2 = () => {
         document.body.appendChild(menu);
 
         const menuContent = menu.querySelector('.mobile-work-menu__content');
+        const searchModal = document.querySelector('.search-modal');
+        const searchTrigger = document.querySelector('.search-trigger-icon');
         let scrollPosition = 0;
         let allowChapterNavigation = false;
         let burgerCount = -1;
@@ -231,9 +233,22 @@ const initBlockTemplate_v2 = () => {
             });
         };
 
+        const closeSearch = () => {
+            if (!searchModal?.classList.contains('_open')) return;
+
+            // Reuse the header's existing state/label/focus handling.
+            if (searchTrigger) {
+                searchTrigger.click();
+            } else {
+                searchModal.classList.remove('_open');
+                document.body.classList.remove('_open');
+            }
+        };
+
         const openMenu = () => {
             if (!mobileViewport.matches || menu.classList.contains('is-open')) return;
 
+            closeSearch();
             buildMenu();
             lockPage();
             burgerCount = (burgerCount + 1) % menuColors.length;
@@ -273,6 +288,10 @@ const initBlockTemplate_v2 = () => {
             event.preventDefault();
             menu.classList.contains('is-open') ? closeMenu() : openMenu();
         });
+        document.addEventListener('click', (event) => {
+            if (!mobileViewport.matches || !menu.classList.contains('is-open')) return;
+            if (event.target.closest('.search-trigger-icon')) closeMenu();
+        }, true);
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape') closeMenu();
         });
