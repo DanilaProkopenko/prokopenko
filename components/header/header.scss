@@ -536,6 +536,7 @@ body ul.header__burger__links {
 // Повторяет две зоны шапки: логотип слева и начало основного меню справа.
 .work-context-navigation {
     padding: 0 0 var(--padding) var(--padding);
+    --work-context-navigation-background: var(--header-gradient-color, var(--page-color-white));
 
     * {
         text-transform: lowercase;
@@ -551,34 +552,43 @@ body ul.header__burger__links {
     }
 
     &__row {
-        display: flex;
+        position: relative;
         padding: 0;
         white-space: nowrap;
         max-width: 100%;
-        // gap: calc(var(--gap) - 2px);
-        position: relative;
     }
 
     &__group {
-        // flex: 0 0 calc(50% + var(--gap) - var(--padding));
-        flex: 0 0 calc(50%);
         position: absolute;
-        left: 0;
         top: 0;
+        left: 0;
+        z-index: 1;
+        padding-right: .7rem;
+        background-color: var(--work-context-navigation-background);
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 100%;
+            width: calc(var(--font-size--1) * 1.4);
+            pointer-events: none;
+            background: linear-gradient(to right, var(--work-context-navigation-background), transparent);
+        }
     }
 
     &__items {
         display: flex;
-        flex: 1 1 auto;
         gap: .7rem;
         min-width: 0;
         overflow-x: auto;
         overscroll-behavior-x: contain;
         scrollbar-width: none;
-        // padding-left: calc(var(--gap) - 3px);
-        padding-left: calc(50% + 2 * var(--gap) - var(--padding) - 3px - 7ch);
+        // Items begin below "работы", but their scroll area spans the whole row.
+        padding-left: calc(50% + var(--gap) + var(--gap) - var(--padding) - 3px);
         padding-right: var(--padding);
-        margin-left: 7ch;
+        margin-left: 0;
         -webkit-mask-image: linear-gradient(to right, transparent, black calc(var(--font-size--1) * 1.4), black calc(100% - var(--font-size--1) * 1.4), transparent);
         mask-image: linear-gradient(to right, transparent, black calc(var(--font-size--1) * 1.4), black calc(100% - var(--font-size--1) * 1.4), transparent);
 
@@ -810,7 +820,6 @@ body ul.header__burger__links {
             min-width: auto;
             overflow: visible;
             mask-image: none;
-            padding-left: calc(50% + 2 * var(--gap) - var(--padding) - 3px - 7ch);
             padding-left: 0;
             margin-left: 0;
 
@@ -819,6 +828,12 @@ body ul.header__burger__links {
         &__group {
             padding-left: var(--padding);
             position: relative;
+            z-index: auto;
+            background-color: transparent;
+
+            &::after {
+                display: none;
+            }
 
         }
     }
