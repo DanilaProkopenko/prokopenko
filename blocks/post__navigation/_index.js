@@ -130,12 +130,15 @@ const initBlockTemplate_v2 = () => {
         }
     }
 
-    function initMobileWorkNavigation(navContainer) {
+    function initMobilePostNavigation(navContainer) {
         const mobileViewport = window.matchMedia('(max-width: 767px)');
         const isWorkPage = document.body.matches('.single-pd-works, .post-type-pd-works')
             || Boolean(document.querySelector('.work-context-navigation'));
+        const isJunkPage = document.body.matches('.single-junk, .post-type-junk');
 
-        if (!isWorkPage) return;
+        if (!isWorkPage && !isJunkPage) return;
+
+        document.body.classList.add('has-mobile-context-navigation');
 
         const menu = document.createElement('aside');
         menu.className = 'mobile-work-menu';
@@ -205,7 +208,7 @@ const initBlockTemplate_v2 = () => {
                 });
                 return item;
             });
-            createGroup('по работе', chapters, 'mobile-work-menu__chapters');
+            createGroup(isJunkPage ? 'по свалке' : 'по работе', chapters, 'mobile-work-menu__chapters');
         };
 
         const setCrossState = (isOpen) => {
@@ -292,7 +295,10 @@ const initBlockTemplate_v2 = () => {
         };
 
         navContainer.setAttribute('role', 'button');
-        navContainer.setAttribute('aria-label', 'Открыть навигацию по работе');
+        navContainer.setAttribute(
+            'aria-label',
+            isJunkPage ? 'Открыть навигацию по свалке' : 'Открыть навигацию по работе'
+        );
         navContainer.setAttribute('tabindex', '0');
         navContainer.addEventListener('click', (event) => {
             if (!mobileViewport.matches || allowChapterNavigation) return;
@@ -466,7 +472,7 @@ const initBlockTemplate_v2 = () => {
         const navContainer = document.querySelector('.post__navigation');
         ensureMinimumMobileBars(navContainer);
         prepareCollapsedNavigation(navContainer);
-        initMobileWorkNavigation(navContainer);
+        initMobilePostNavigation(navContainer);
         highlightLink();
 
         window.addEventListener('resize', () => prepareCollapsedNavigation(navContainer));

@@ -1496,7 +1496,7 @@ button {
 }
 
 @media screen and (max-width: 767px) {
-    body:has(#main .work-context-navigation) {
+    body.has-mobile-context-navigation {
         padding-top: calc(2 * var(--padding) + 54px);
     }
 
