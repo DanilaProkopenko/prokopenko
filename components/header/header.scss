@@ -187,6 +187,7 @@ header {
     }
 }
 
+body._open,
 body:has(._open) {
     .header__wrapper {
         &.out {

@@ -149,7 +149,6 @@ const initBlockTemplate_v2 = () => {
         const menuContent = menu.querySelector('.mobile-work-menu__content');
         const searchModal = document.querySelector('.search-modal');
         const searchTrigger = document.querySelector('.search-trigger-icon');
-        let scrollPosition = 0;
         let allowChapterNavigation = false;
         let burgerCount = -1;
         const menuColors = ['_red', '_green', '_blue', '_yellow', '_purple', '_color_5'];
@@ -224,32 +223,6 @@ const initBlockTemplate_v2 = () => {
             });
         };
 
-        const lockPage = () => {
-            scrollPosition = window.scrollY;
-            document.body.style.position = 'fixed';
-            document.body.style.top = `-${scrollPosition}px`;
-            document.body.style.width = '100%';
-            document.body.style.overflow = 'hidden';
-        };
-
-        const unlockPage = () => {
-            const root = document.documentElement;
-            const previousScrollBehavior = root.style.scrollBehavior;
-
-            document.body.style.position = '';
-            document.body.style.top = '';
-            document.body.style.width = '';
-            document.body.style.overflow = '';
-            root.style.scrollBehavior = 'auto';
-
-            window.requestAnimationFrame(() => {
-                window.scrollTo(0, scrollPosition);
-                window.requestAnimationFrame(() => {
-                    root.style.scrollBehavior = previousScrollBehavior;
-                });
-            });
-        };
-
         const closeSearch = () => {
             if (!searchModal?.classList.contains('_open')) return;
 
@@ -267,7 +240,6 @@ const initBlockTemplate_v2 = () => {
 
             closeSearch();
             buildMenu();
-            lockPage();
             burgerCount = (burgerCount + 1) % menuColors.length;
             menu.classList.remove(...menuColors);
             menu.classList.add(menuColors[burgerCount]);
@@ -288,7 +260,6 @@ const initBlockTemplate_v2 = () => {
             setCrossState(false);
             document.body.classList.remove('_open');
             document.querySelector('.footer')?.classList.remove('_hide');
-            unlockPage();
         };
 
         navContainer.setAttribute('role', 'button');
