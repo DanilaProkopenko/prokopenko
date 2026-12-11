@@ -11,7 +11,21 @@
 }
 
 .filter-btn {
-    // Button styles can be added here
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--color-text-primary) !important;
+    font: inherit;
+    line-height: inherit;
+    transition: color 0.2s ease, background-color 0.2s ease;
+
+    &.active {
+        background-color: #000;
+        color: var(--header-gradient-color, var(--page-color-white)) !important;
+    }
 }
 
 .category-hidden {
