@@ -351,6 +351,7 @@
                     a::after {
                         right: 5.6px;
                         width: 27px;
+                        background-color: #000;
                         opacity: 1;
                         transform-origin: center;
                         transition:
@@ -373,13 +374,14 @@
     }
 
     .mobile-work-menu {
+        --mobile-work-menu-color: var(--burger-menu-bg-default);
         position: fixed;
         z-index: 100;
         inset: 0;
         overflow-y: auto;
         overscroll-behavior: contain;
         padding: var(--padding) var(--padding) calc(6rem + env(safe-area-inset-bottom));
-        background: var(--header-gradient-color, var(--page-color-white));
+        background-color: var(--mobile-work-menu-color);
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
@@ -390,27 +392,35 @@
             visibility 0s linear 400ms;
 
         &._red {
-            background-color: var(--burger-menu-bg-red);
+            --mobile-work-menu-color: var(--burger-menu-bg-red);
         }
 
         &._green {
-            background-color: var(--burger-menu-bg-green);
+            --mobile-work-menu-color: var(--burger-menu-bg-green);
         }
 
         &._blue {
-            background-color: var(--burger-menu-bg-blue);
+            --mobile-work-menu-color: var(--burger-menu-bg-blue);
         }
 
         &._yellow {
-            background-color: var(--burger-menu-bg-yellow);
+            --mobile-work-menu-color: var(--burger-menu-bg-yellow);
         }
 
         &._purple {
-            background-color: var(--burger-menu-bg-purple);
+            --mobile-work-menu-color: var(--burger-menu-bg-purple);
         }
 
         &._color_5 {
-            background-color: var(--burger-menu-bg-grey);
+            --mobile-work-menu-color: var(--burger-menu-bg-grey);
+        }
+
+        // The cloned table of contents retains the desktop muted-label rule.
+        // Override it at the chapters group level (the group is not inside
+        // __group-links).
+        &__chapters a:not(.active),
+        &__chapters a:not(.active) .post__navigation__label {
+            color: #000 !important;
         }
 
         &.is-open {
@@ -466,7 +476,7 @@
             display: none;
         }
         &__group-title {
-            color: var(--color-text-primary);
+            color: #000;
         }
 
         &__group-links {
@@ -478,9 +488,10 @@
             a,
             span,
             button {
+                max-width: 100%;
                 margin: 0;
                 padding: 0;
-                color: var(--color-text-grey);
+                color: #000;
                 font: inherit;
                 line-height: inherit;
                 text-align: left;
@@ -495,14 +506,24 @@
             }
 
             .work-context-navigation__current,
-            .post__navigation__label,
-            a.active .post__navigation__label {
-                color: var(--color-text-primary) !important;
+            a.active {
+                border-bottom: 0;
+            }
+
+            .mobile-work-menu__active-label {
+                display: inline;
+                padding: 0;
+                color: var(--mobile-work-menu-color) !important;
+                background-color: #000;
+                -webkit-box-decoration-break: clone;
+                box-decoration-break: clone;
+                white-space: normal;
             }
 
             .post__navigation__label {
                 transform: none;
                 opacity: 1;
+                white-space: normal;
             }
         }
 

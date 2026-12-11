@@ -172,13 +172,30 @@ const initBlockTemplate_v2 = () => {
 
             document.querySelectorAll('.work-context-navigation__row').forEach((row) => {
                 const title = row.querySelector('.work-context-navigation__group')?.textContent.trim();
-                const items = Array.from(row.querySelectorAll('.work-context-navigation__items > *')).map((item) => item.cloneNode(true));
+                const items = Array.from(row.querySelectorAll('.work-context-navigation__items > *')).map((item) => {
+                    const clone = item.cloneNode(true);
+                    const currentItem = clone.matches('.work-context-navigation__current')
+                        ? clone
+                        : clone.querySelector('.work-context-navigation__current');
+
+                    if (currentItem) {
+                        const label = document.createElement('span');
+                        label.className = 'mobile-work-menu__active-label';
+                        label.textContent = currentItem.textContent;
+                        currentItem.replaceChildren(label);
+                    }
+
+                    return clone;
+                });
                 if (title) createGroup(title, items, 'mobile-work-menu__context');
             });
 
             const chapterLinks = Array.from(navContainer.querySelectorAll('a:not(.post__navigation__fallback-bar)'));
             const chapters = chapterLinks.map((link, index) => {
                 const item = link.cloneNode(true);
+                if (item.classList.contains('active')) {
+                    item.querySelector('.post__navigation__label')?.classList.add('mobile-work-menu__active-label');
+                }
                 item.addEventListener('click', (event) => {
                     event.preventDefault();
                     closeMenu();
