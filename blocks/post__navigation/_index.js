@@ -72,7 +72,7 @@ const initBlockTemplate_v2 = () => {
     }
 
     function prepareCollapsedNavigation(navContainer) {
-        const links = Array.from(navContainer.querySelectorAll('a'));
+        const links = Array.from(navContainer.querySelectorAll('a:not(.post__navigation__fallback-bar)'));
 
         if (!links.length) return;
 
@@ -99,29 +99,185 @@ const initBlockTemplate_v2 = () => {
         navContainer.style.setProperty('--post-nav-expanded-width', `${Math.max(widestLabel, 288)}px`);
     }
 
-    function initTouchNavigation(navContainer) {
-        const touchDevice = window.matchMedia('(hover: none), (pointer: coarse)');
+    function ensureMinimumMobileBars(navContainer) {
+        const list = navContainer.querySelector('ul');
+        if (!list) return;
 
-        if (!touchDevice.matches) return;
+        list.querySelectorAll('.post__navigation__fallback').forEach((item) => item.remove());
 
-        const collapse = () => navContainer.classList.remove('is-expanded');
+        const links = Array.from(list.querySelectorAll('a:not(.post__navigation__fallback-bar)'));
+        navContainer.classList.toggle('post__navigation--empty', links.length === 0);
+        navContainer.classList.toggle('post__navigation--single', links.length === 1);
 
+        const fallbackWidths = [18, 30, 42];
+        const missingBars = Math.max(0, 3 - links.length);
+
+        for (let index = 0; index < missingBars; index += 1) {
+            const item = document.createElement('li');
+            const bar = document.createElement('a');
+            const label = document.createElement('span');
+
+            item.className = 'post__navigation__fallback';
+            bar.className = 'post__navigation__fallback-bar';
+            bar.setAttribute('aria-hidden', 'true');
+            bar.tabIndex = -1;
+            bar.style.setProperty('--post-nav-bar-width', `${fallbackWidths[links.length + index]}px`);
+            label.className = 'post__navigation__label';
+            label.textContent = '\u00a0';
+            bar.appendChild(label);
+            item.appendChild(bar);
+            list.appendChild(item);
+        }
+    }
+
+    function initMobileWorkNavigation(navContainer) {
+        const mobileViewport = window.matchMedia('(max-width: 767px)');
+        const isWorkPage = document.body.matches('.single-pd-works, .post-type-pd-works')
+            || Boolean(document.querySelector('.work-context-navigation'));
+
+        if (!isWorkPage) return;
+
+        const menu = document.createElement('aside');
+        menu.className = 'mobile-work-menu';
+        menu.setAttribute('aria-hidden', 'true');
+        menu.innerHTML = '<div class="mobile-work-menu__content"></div>';
+        document.body.appendChild(menu);
+
+        const menuContent = menu.querySelector('.mobile-work-menu__content');
+        let scrollPosition = 0;
+        let allowChapterNavigation = false;
+        let burgerCount = -1;
+        const menuColors = ['_red', '_green', '_blue', '_yellow', '_purple', '_color_5'];
+
+        const createGroup = (title, items, className = '') => {
+            if (!items.length) return;
+
+            const group = document.createElement('section');
+            group.className = `mobile-work-menu__group ${className}`.trim();
+            const heading = document.createElement('p');
+            const list = document.createElement('div');
+
+            heading.className = 'mobile-work-menu__group-title';
+            heading.textContent = title;
+            list.className = 'mobile-work-menu__group-links';
+            items.forEach((item) => list.appendChild(item));
+            group.append(heading, list);
+            menuContent.appendChild(group);
+        };
+
+        const buildMenu = () => {
+            menuContent.replaceChildren();
+
+            document.querySelectorAll('.work-context-navigation__row').forEach((row) => {
+                const title = row.querySelector('.work-context-navigation__group')?.textContent.trim();
+                const items = Array.from(row.querySelectorAll('.work-context-navigation__items > *')).map((item) => item.cloneNode(true));
+                if (title) createGroup(title, items, 'mobile-work-menu__context');
+            });
+
+            const chapterLinks = Array.from(navContainer.querySelectorAll('a:not(.post__navigation__fallback-bar)'));
+            const chapters = chapterLinks.map((link, index) => {
+                const item = link.cloneNode(true);
+                item.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    closeMenu();
+                    allowChapterNavigation = true;
+                    chapterLinks[index].click();
+                    allowChapterNavigation = false;
+                });
+                return item;
+            });
+            createGroup('по работе', chapters, 'mobile-work-menu__chapters');
+        };
+
+        const setCrossState = (isOpen) => {
+            const items = Array.from(navContainer.querySelectorAll('li'));
+            items.forEach((item) => item.classList.remove('mobile-work-menu__cross-a', 'mobile-work-menu__cross-b'));
+
+            if (!isOpen || items.length < 3) return;
+
+            const targetY = navContainer.getBoundingClientRect().bottom - 22;
+            const crossItems = [items.at(-3), items.at(-1)];
+
+            crossItems.forEach((item, index) => {
+                const rect = item.getBoundingClientRect();
+                item.style.setProperty('--mobile-cross-shift', `${targetY - (rect.top + (rect.height / 2))}px`);
+                item.classList.add(index === 0 ? 'mobile-work-menu__cross-a' : 'mobile-work-menu__cross-b');
+            });
+        };
+
+        const lockPage = () => {
+            scrollPosition = window.scrollY;
+            document.body.style.position = 'fixed';
+            document.body.style.top = `-${scrollPosition}px`;
+            document.body.style.width = '100%';
+            document.body.style.overflow = 'hidden';
+        };
+
+        const unlockPage = () => {
+            const root = document.documentElement;
+            const previousScrollBehavior = root.style.scrollBehavior;
+
+            document.body.style.position = '';
+            document.body.style.top = '';
+            document.body.style.width = '';
+            document.body.style.overflow = '';
+            root.style.scrollBehavior = 'auto';
+
+            window.requestAnimationFrame(() => {
+                window.scrollTo(0, scrollPosition);
+                window.requestAnimationFrame(() => {
+                    root.style.scrollBehavior = previousScrollBehavior;
+                });
+            });
+        };
+
+        const openMenu = () => {
+            if (!mobileViewport.matches || menu.classList.contains('is-open')) return;
+
+            buildMenu();
+            lockPage();
+            burgerCount = (burgerCount + 1) % menuColors.length;
+            menu.classList.remove(...menuColors);
+            menu.classList.add(menuColors[burgerCount]);
+            document.body.classList.add('_open');
+            document.querySelector('.footer')?.classList.add('_hide');
+            navContainer.classList.add('is-mobile-menu-open');
+            setCrossState(true);
+            menu.classList.add('is-open');
+            menu.setAttribute('aria-hidden', 'false');
+        };
+
+        const closeMenu = () => {
+            if (!menu.classList.contains('is-open')) return;
+
+            menu.classList.remove('is-open');
+            menu.setAttribute('aria-hidden', 'true');
+            navContainer.classList.remove('is-mobile-menu-open');
+            setCrossState(false);
+            document.body.classList.remove('_open');
+            document.querySelector('.footer')?.classList.remove('_hide');
+            unlockPage();
+        };
+
+        navContainer.setAttribute('role', 'button');
+        navContainer.setAttribute('aria-label', 'Открыть навигацию по работе');
+        navContainer.setAttribute('tabindex', '0');
         navContainer.addEventListener('click', (event) => {
-            if (navContainer.classList.contains('is-expanded')) return;
-
+            if (!mobileViewport.matches || allowChapterNavigation) return;
             event.preventDefault();
             event.stopPropagation();
-            navContainer.classList.add('is-expanded');
+            menu.classList.contains('is-open') ? closeMenu() : openMenu();
         }, true);
-
-        navContainer.querySelectorAll('a').forEach((link) => {
-            link.addEventListener('click', () => {
-                collapse();
-            });
+        navContainer.addEventListener('keydown', (event) => {
+            if (!mobileViewport.matches || !['Enter', ' '].includes(event.key)) return;
+            event.preventDefault();
+            menu.classList.contains('is-open') ? closeMenu() : openMenu();
         });
-
-        document.addEventListener('pointerdown', (event) => {
-            if (!navContainer.contains(event.target)) collapse();
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') closeMenu();
+        });
+        mobileViewport.addEventListener('change', (event) => {
+            if (!event.matches) closeMenu();
         });
     }
 
@@ -177,7 +333,7 @@ const initBlockTemplate_v2 = () => {
         const mainBlock = document.querySelector('.single__content') || document.body;
         const sections = Array.from(mainBlock.querySelectorAll('h2, h3, h4, h5, h6'));
         const navContainer = document.querySelector('.post__navigation');
-        const navLinks = navContainer ? Array.from(navContainer.querySelectorAll('a')) : [];
+        const navLinks = navContainer ? Array.from(navContainer.querySelectorAll('a:not(.post__navigation__fallback-bar)')) : [];
 
         if (!navContainer || !sections.length || !navLinks.length) return;
 
@@ -272,8 +428,9 @@ const initBlockTemplate_v2 = () => {
 
         pageHeading();
         const navContainer = document.querySelector('.post__navigation');
+        ensureMinimumMobileBars(navContainer);
         prepareCollapsedNavigation(navContainer);
-        initTouchNavigation(navContainer);
+        initMobileWorkNavigation(navContainer);
         highlightLink();
 
         window.addEventListener('resize', () => prepareCollapsedNavigation(navContainer));
