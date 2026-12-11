@@ -200,6 +200,9 @@ a.result-item__title {
     mark {
         background-color: var(--color-search-highlight-bg);
         color: var(--color-search-highlight-text);
+        padding: 0;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
     }
 
     &__title {
@@ -272,6 +275,9 @@ a.result-item__title {
 mark {
     background-color: var(--color-search-highlight-bg);
     color: var(--color-search-highlight-text);
+    padding: 0;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
 }
 
 @media screen and (max-width: 767px) {
