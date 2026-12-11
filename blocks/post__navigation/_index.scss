@@ -121,7 +121,8 @@
 .post__navigation__label {
     display: inline-block;
     white-space: nowrap;
-    color: var(--color-text-grey) !important;
+    // color: var(--color-text-grey) !important;
+    color: var(--color-text-primary);
     transform: scale(0.28, 0.1);
     transform-origin: left center;
     opacity: 0;
@@ -131,7 +132,10 @@
 }
 
 .post__navigation a.active .post__navigation__label {
-    color: var(--color-text-primary) !important;
+    // color: var(--color-text-primary) !important;
+
+    background-color: #000;
+    color: var(--header-gradient-color, var(--page-color-white)) !important;
 }
 
 .post__navigation a:not(.active):hover,

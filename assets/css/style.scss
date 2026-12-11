@@ -313,10 +313,10 @@ body {
     }
 }
 
-// body:has(#main .work-context-navigation) {
-//     // padding-top: var(--work-header-height, 5rem);
-//     padding-top: 3rem;
-// }
+body.has-mobile-context-navigation {
+    // padding-top: var(--work-header-height, 5rem);
+    padding-top: 3rem;
+}
 
 .page__color-white {
     --header-gradient-color: var(--page-color-white);

@@ -584,15 +584,18 @@ body ul.header__burger__links {
     }
 
     a {
-        color: var(--color-text-grey);
+        // color: var(--color-text-grey);
+        color: var(--color-text-primary);
 
         &:hover {
-            color: var(--color-text-primary);
+            color: var(--color-text-link-hover);
         }
     }
 
     &__current {
-        color: var(--color-text-primary);
+        // color: var(--color-text-primary);
+        background-color: #000;
+        color: var(--header-gradient-color, var(--page-color-white)) !important;
     }
 }
 
@@ -807,7 +810,7 @@ body ul.header__burger__links {
         &__group {
             padding-left: var(--padding);
             position: relative;
-       
+
         }
     }
 
