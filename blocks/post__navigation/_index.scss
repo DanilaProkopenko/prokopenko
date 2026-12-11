@@ -283,9 +283,9 @@
         bottom: calc(20px + env(safe-area-inset-bottom));
         left: auto;
         z-index: 101;
-        width: 36px;
-        height: 36px;
-        min-height: 36px;
+        width: 44px;
+        height: 44px;
+        min-height: 44px;
         margin: 0;
         margin-bottom: 0 !important;
         padding: 0;
@@ -299,8 +299,8 @@
         }
 
         position: relative;
-        width: 36px;
-        min-height: 36px;
+        width: 44px;
+        min-height: 44px;
         margin: 0;
         padding: 0;
         cursor: pointer;
@@ -309,14 +309,14 @@
         ul {
             position: absolute;
             right: 0;
-            bottom: 9px;
+            bottom: 11px;
             align-items: flex-end;
-            width: 34px;
+            width: 42px;
             gap: 4px;
         }
 
         li {
-            width: 34px;
+            width: 42px;
 
             &.post__navigation__fallback {
                 display: list-item;
@@ -330,7 +330,7 @@
                 &::after {
                     right: 0;
                     left: auto;
-                    max-width: 34px;
+                    max-width: 42px;
                     transform-origin: right center;
                 }
             }
@@ -349,8 +349,10 @@
                 &.mobile-work-menu__cross-b {
                     position: absolute;
                     right: 0;
-                    bottom: 0;
-                    width: 34px;
+                    // Align the cross centre with the collapsed burger stack,
+                    // rather than its lowest line.
+                    bottom: 10px;
+                    width: 42px;
                     height: 2px;
                     opacity: 1;
                     z-index: 1;
@@ -361,8 +363,8 @@
                     }
 
                     a::after {
-                        right: 4.5px;
-                        width: 22px;
+                        right: 5.6px;
+                        width: 27px;
                         background-color: #000;
                         opacity: 1;
                         transform-origin: center;
