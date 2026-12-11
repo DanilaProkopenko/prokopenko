@@ -1,5 +1,7 @@
 const initBlockTemplate_v2 = () => {
     let manualScroll = false;
+    let manualScrollEndTimer;
+    let manualScrollListener;
 
     function transliterate(text) {
         const map = {
@@ -25,17 +27,34 @@ const initBlockTemplate_v2 = () => {
     function scrollToSection(section) {
         manualScroll = true;
 
+        if (manualScrollListener) {
+            window.removeEventListener('scroll', manualScrollListener);
+        }
+
+        window.clearTimeout(manualScrollEndTimer);
+
+        const finishManualScroll = () => {
+            manualScroll = false;
+            manualScrollListener = null;
+        };
+
+        const scheduleManualScrollEnd = () => {
+            window.clearTimeout(manualScrollEndTimer);
+            manualScrollEndTimer = window.setTimeout(() => {
+                window.removeEventListener('scroll', manualScrollListener);
+                finishManualScroll();
+            }, 150);
+        };
+
+        manualScrollListener = scheduleManualScrollEnd;
+        window.addEventListener('scroll', manualScrollListener, { passive: true });
+
         section.scrollIntoView({
             behavior: 'smooth',
             block: 'start'
         });
 
-        const handleScrollEnd = () => {
-            manualScroll = false;
-            window.removeEventListener('scroll', handleScrollEnd);
-        };
-
-        window.addEventListener('scroll', handleScrollEnd, { once: true });
+        scheduleManualScrollEnd();
     }
 
     function centerActiveLink(navContainer, link) {
@@ -49,6 +68,60 @@ const initBlockTemplate_v2 = () => {
         navContainer.scrollTo({
             left: scrollAmount,
             behavior: 'smooth'
+        });
+    }
+
+    function prepareCollapsedNavigation(navContainer) {
+        const links = Array.from(navContainer.querySelectorAll('a'));
+
+        if (!links.length) return;
+
+        let widestLabel = 0;
+
+        links.forEach((link) => {
+            const label = link.querySelector('.post__navigation__label');
+            // scrollWidth preserves the label's natural width even while it is scaled.
+            const labelWidth = label ? label.scrollWidth : link.offsetWidth;
+            const itemHeight = link.offsetHeight;
+
+            widestLabel = Math.max(widestLabel, labelWidth);
+            link.closest('li')?.style.setProperty('--post-nav-item-height', `${itemHeight}px`);
+            link.style.setProperty('--post-nav-bar-width', `${Math.max(1, (labelWidth / Math.max(widestLabel, labelWidth)) * 42)}px`);
+        });
+
+        // Recalculate bar lengths after the widest label is known.
+        links.forEach((link) => {
+            const label = link.querySelector('.post__navigation__label');
+            const labelWidth = label ? label.scrollWidth : link.offsetWidth;
+            link.style.setProperty('--post-nav-bar-width', `${Math.max(1, (labelWidth / widestLabel) * 42)}px`);
+        });
+
+        navContainer.style.setProperty('--post-nav-expanded-width', `${Math.max(widestLabel, 288)}px`);
+    }
+
+    function initTouchNavigation(navContainer) {
+        const touchDevice = window.matchMedia('(hover: none), (pointer: coarse)');
+
+        if (!touchDevice.matches) return;
+
+        const collapse = () => navContainer.classList.remove('is-expanded');
+
+        navContainer.addEventListener('click', (event) => {
+            if (navContainer.classList.contains('is-expanded')) return;
+
+            event.preventDefault();
+            event.stopPropagation();
+            navContainer.classList.add('is-expanded');
+        }, true);
+
+        navContainer.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+                collapse();
+            });
+        });
+
+        document.addEventListener('pointerdown', (event) => {
+            if (!navContainer.contains(event.target)) collapse();
         });
     }
 
@@ -79,14 +152,17 @@ const initBlockTemplate_v2 = () => {
 
             const li = document.createElement('li');
             const a = document.createElement('a');
+            const label = document.createElement('span');
 
             a.href = '#' + id;
             a.title = el.textContent;
-            a.textContent = el.textContent;
+            label.classList.add('post__navigation__label');
+            label.textContent = el.textContent;
             a.classList.add(
                 'dan__page-navigation__item__' + el.tagName.toLowerCase(),
                 'dan__page-navigation__item__heading'
             );
+            a.appendChild(label);
 
             li.appendChild(a);
 
@@ -195,7 +271,13 @@ const initBlockTemplate_v2 = () => {
         if (!document.querySelector('.post__navigation')) return;
 
         pageHeading();
+        const navContainer = document.querySelector('.post__navigation');
+        prepareCollapsedNavigation(navContainer);
+        initTouchNavigation(navContainer);
         highlightLink();
+
+        window.addEventListener('resize', () => prepareCollapsedNavigation(navContainer));
+        document.fonts?.ready.then(() => prepareCollapsedNavigation(navContainer));
     });
 };
 

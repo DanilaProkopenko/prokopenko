@@ -3,6 +3,9 @@
     top: 7.5rem;
     z-index: 80;
     left: var(--padding);
+    // Enlarges the hover target without moving the visible navigation.
+    padding: 16px;
+    margin: -16px;
 }
 
 .post__navigation {
@@ -20,6 +23,8 @@
     padding: 0;
     margin: 0 auto 0 0;
     max-width: 18rem;
+    width: var(--post-nav-expanded-width, max-content);
+    overflow: visible;
 
     ul {
         display: flex;
@@ -29,33 +34,24 @@
 
         li {
             list-style: none;
-
-            &:first-child {
-                a {
-                    padding-top: 0;
-                }
-            }
-
-            &:last-child {
-                a {
-                    padding-bottom: 0;
-                }
-            }
+            position: relative;
+            height: 2px;
+            transition: height 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
 
             a {
-                padding: 0 1rem 0 0;
+                padding: 0;
             }
         }
     }
 
-    a {
+    a:not(.active),
+    a:not(.active):hover {
         color: var(--color-text-grey) !important;
+    }
 
-        &.active,
-        &:hover {
-            color: var(--color-text-primary) !important;
-        }
-
+    a.active,
+    a.active:hover {
+        color: var(--color-text-primary) !important;
     }
 }
 
@@ -68,9 +64,98 @@
     font-weight: 400;
     text-decoration: none;
 
-    position: relative;
+    position: absolute;
+    top: calc(50% - (var(--post-nav-item-height, 1.2em) / 2));
+    left: 0;
     text-transform: lowercase;
     pointer-events: auto;
+
+    &::after {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: var(--post-nav-bar-width, 42px);
+        height: 2px;
+        content: '';
+        background-color: currentColor;
+        border-radius: 0;
+        transform: translateY(-50%) scaleX(1);
+        transform-origin: left center;
+        opacity: 1;
+        transition:
+            transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1),
+            opacity 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+}
+
+.post__navigation__label {
+    display: inline-block;
+    white-space: nowrap;
+    color: var(--color-text-grey) !important;
+    transform: scale(0.28, 0.1);
+    transform-origin: left center;
+    opacity: 0;
+    transition:
+        transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1),
+        opacity 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.post__navigation a.active .post__navigation__label {
+    color: var(--color-text-primary) !important;
+}
+
+.post__navigation a:not(.active):hover,
+.post__navigation a:not(.active):hover .post__navigation__label {
+    color: var(--color-accent) !important;
+}
+
+.post__navigation ul {
+    gap: 8px;
+    transition: gap 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (hover: hover) {
+    .post__navigation-wrapper:hover .post__navigation,
+    .post__navigation:hover {
+        ul {
+            gap: 0;
+
+            li {
+                height: var(--post-nav-item-height, 1.2em);
+            }
+        }
+
+        .post__navigation__label {
+            transform: scale(1, 1);
+            opacity: 1;
+        }
+
+        a::after {
+            transform: translateY(-50%) scaleX(1.15);
+            opacity: 0;
+        }
+    }
+}
+
+.post__navigation.is-expanded {
+    ul {
+        gap: 0;
+
+        li {
+            height: var(--post-nav-item-height, 1.2em);
+        }
+    }
+
+    .post__navigation__label {
+        transform: scale(1, 1);
+        opacity: 1;
+    }
+
+    a::after {
+        transform: translateY(-50%) scaleX(1.15);
+        opacity: 0;
+    }
 
 
 }
@@ -83,7 +168,8 @@
         top: 0;
         width: 100%;
         margin-bottom: calc(2 * var(--padding)) !important;
-        padding: 0;
+        padding: 16px;
+        margin: -16px;
         height: 0;
         left: 0;
 
@@ -95,52 +181,33 @@
     }
 
     .post__navigation {
-        flex-direction: row;
-        width: calc(100% - 2 * var(--padding));
-        width: calc(100%);
-        overflow-x: auto;
+        flex-direction: column;
+        width: var(--post-nav-expanded-width, max-content);
+        overflow: visible;
         position: relative;
-        align-items: center;
+        align-items: flex-start;
         top: 0;
         right: 0;
-        padding: 0 var(--padding);
+        padding: 0;
         max-width: none;
 
         ul {
             display: flex;
-            flex-direction: row;
+            flex-direction: column;
             padding: 0;
             margin: 0;
 
             li {
                 list-style: none;
 
-                &:first-child {
-                    background-color: transparent;
-
-                    a {
-                        padding-left: 0;
-                        padding-top: 0;
-                    }
-                }
-
-                &:last-child {
-                    a {
-                        padding-bottom: 0;
-                        padding-right: calc(var(--padding) * 1);
-                    }
-                }
-
                 a {
-                    text-wrap: nowrap;
-                    padding: 0 0.5rem;
+                    padding: 0;
                 }
             }
         }
 
         a {
-            text-wrap: nowrap;
-            padding: 0 0.5rem;
+            padding: 0;
         }
 
         &::before {
@@ -156,16 +223,6 @@
             // height: 100%;
             // width: 3rem;
         }
-    }
-
-    .post__navigation::-webkit-scrollbar {
-        width: 0;
-        height: 0;
-    }
-
-    /*Убрать полосу прокрутки для всей страницы*/
-    ::-webkit-scrollbar {
-        width: 0;
     }
 
 }
