@@ -1497,7 +1497,7 @@ button {
 
 @media screen and (max-width: 767px) {
     body:has(#main .work-context-navigation) {
-        padding-top: 2.5rem
+        padding-top: calc(2 * var(--padding) + 54px);
     }
 
     .hidden-mobile {

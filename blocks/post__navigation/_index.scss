@@ -263,9 +263,9 @@
 
 @media screen and (max-width: 767px) {
     body:has(.mobile-work-menu) {
-        &:has(#main .work-context-navigation) {
-            padding-top: 5rem;
-        }
+        // &:has(#main .work-context-navigation) {
+        //     padding-top: 5rem;
+        // }
 
         .work-context-navigation {
             display: none;
