@@ -128,6 +128,15 @@ header {
     position: fixed;
     right: calc(var(--padding) + 5px);
     width: calc(50% - var(--gap) - var(--padding) + 5px);
+    // The fixed navigation overlaps the context-navigation rows below it.
+    // Only its actual controls should receive pointer events.
+    pointer-events: none;
+
+    a,
+    button,
+    [role='button'] {
+        pointer-events: auto;
+    }
 }
 
 .header__navigation-gradient {
