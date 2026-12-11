@@ -737,16 +737,22 @@ body ul.header__burger__links {
 
     .header__navigation-scroll {
         position: relative;
+        // display: block;
         right: auto;
         width: auto;
+        // max-width: 100%;
         min-width: 0;
         flex: 1 1 auto;
+        pointer-events: auto;
         overflow-x: auto;
         overflow-y: hidden;
+        // -webkit-overflow-scrolling: touch;
+        // touch-action: pan-x;
         scrollbar-width: none;
         -ms-overflow-style: none;
         margin-left: calc(var(--font-size--1) * .2);
         padding-left: calc(var(--font-size--1) * 1.2);
+        // min-height: 54px;
 
         &::-webkit-scrollbar {
             display: none;
@@ -794,6 +800,8 @@ body ul.header__burger__links {
             gap: .7rem;
             overflow-x: auto;
             overscroll-behavior-x: contain;
+            // -webkit-overflow-scrolling: touch;
+            // touch-action: pan-x;
             padding: 0 var(--padding);
             scrollbar-width: none;
             -webkit-mask-image: linear-gradient(to right, transparent, black calc(var(--font-size--1) * 1.4), black calc(100% - var(--font-size--1) * 1.4), transparent);
